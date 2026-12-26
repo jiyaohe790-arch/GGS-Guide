@@ -1,0 +1,154 @@
+.publish-page {
+  padding-bottom: 48rpx;
+}
+
+.login-tip {
+  background: linear-gradient(135deg, #EBF4FF, #DBEAFE);
+  border: 2rpx solid #BFDBFE;
+}
+
+.tip-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1B4F9C;
+}
+
+.tip-sub {
+  font-size: 23rpx;
+  color: #4B5563;
+  margin-top: 6rpx;
+}
+
+.tip-action {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1B4F9C;
+}
+
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 12rpx;
+}
+
+.required {
+  color: #DC2626;
+}
+
+.form-input {
+  background-color: #F8FAFC;
+  border: 2rpx solid #E5E7EB;
+  border-radius: 14rpx;
+  height: 82rpx;
+  padding: 0 22rpx;
+  font-size: 27rpx;
+}
+
+.picker-box {
+  background-color: #F8FAFC;
+  border: 2rpx solid #E5E7EB;
+  border-radius: 14rpx;
+  height: 82rpx;
+  padding: 0 22rpx;
+  font-size: 27rpx;
+  color: #111827;
+}
+
+.picker-arrow {
+  color: #1B4F9C;
+  font-size: 24rpx;
+}
+
+.quick-spots {
+  margin-top: 12rpx;
+  white-space: nowrap;
+}
+
+.spot-chip {
+  flex-shrink: 0;
+  background-color: #EBF4FF;
+  color: #1B4F9C;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  margin-right: 12rpx;
+}
+
+.half-item {
+  width: 48%;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 170rpx;
+  background-color: #F8FAFC;
+  border: 2rpx solid #E5E7EB;
+  border-radius: 14rpx;
+  padding: 18rpx 22rpx;
+  font-size: 27rpx;
+}
+
+.upload-area {
+  margin-top: 8rpx;
+}
+
+.upload-box {
+  width: 180rpx;
+  height: 180rpx;
+  border: 2rpx dashed #93C5FD;
+  border-radius: 16rpx;
+  background-color: #F8FAFC;
+  align-items: center;
+  justify-content: center;
+  color: #1B4F9C;
+}
+
+.upload-plus {
+  font-size: 52rpx;
+  line-height: 1;
+}
+
+.upload-hint {
+  font-size: 22rpx;
+  margin-top: 8rpx;
+}
+
+.preview-wrap {
+  position: relative;
+  width: 180rpx;
+  height: 180rpx;
+}
+
+.preview-img {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 16rpx;
+}
+
+.remove-img {
+  position: absolute;
+  top: -12rpx;
+  right: -12rpx;
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 40rpx;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #DC2626;
+  color: #FFFFFF;
+  font-size: 28rpx;
+}
+
+.submit-btn {
+  margin-top: 12rpx;
+  width: 100%;
+}
