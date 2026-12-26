@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/publish/publish",
+    "pages/mine/mine",
+    "pages/detail/detail",
+    "pages/notice/notice",
+    "pages/login/login",
+    "pages/myTasks/myTasks"
+  ],
+  "window": {
+    "backgroundColor": "#F4F7FB",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1B4F9C",
+    "navigationBarTitleText": "广工商校园互助",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#8A94A6",
+    "selectedColor": "#1B4F9C",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "任务大厅",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/publish/publish",
+        "text": "发布互助",
+        "iconPath": "images/tab-publish.png",
+        "selectedIconPath": "images/tab-publish-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab-mine.png",
+        "selectedIconPath": "images/tab-mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

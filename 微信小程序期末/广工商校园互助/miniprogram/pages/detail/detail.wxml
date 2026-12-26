@@ -1,0 +1,108 @@
+<view class="container detail-page">
+  <view wx:if="{{loading}}" class="empty-box">正在加载任务详情...</view>
+
+  <block wx:elif="{{task}}">
+    <!-- 核心状态卡片 -->
+    <view class="card header-card">
+      <view class="flex-between">
+        <view class="flex-row">
+          <text class="tag tag-blue">{{task.category}}</text>
+          <text class="tag {{task.statusClass}} ml-12">{{task.statusText}}</text>
+        </view>
+        <text class="detail-reward">¥{{task.reward}}</text>
+      </view>
+      <view class="detail-title">{{task.title}}</view>
+      <view class="detail-time">发布于 {{task.createTimeText}} · 期望 {{task.deadline}}</view>
+    </view>
+
+    <!-- 路线与需求详情 -->
+    <view class="card">
+      <view class="block-title">任务路线与说明</view>
+      <view class="info-row">
+        <text class="info-label">取件/办理：</text>
+        <text class="info-val">{{task.pickupLocation}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">送达地点：</text>
+        <text class="info-val">{{task.deliveryLocation}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">补充说明：</text>
+        <text class="info-val">{{task.description}}</text>
+      </view>
+
+      <!-- 云存储凭证图片 -->
+      <view wx:if="{{task.imageFileId}}" class="img-block">
+        <view class="info-label">附加凭证图片（点击放大）：</view>
+        <image
+          class="task-image"
+          src="{{task.imageFileId}}"
+          mode="aspectFit"
+          bindtap="onPreviewTaskImage"
+        />
+      </view>
+    </view>
+
+    <!-- 发布者与接单者信息 -->
+    <view class="card">
+      <view class="block-title">联系信息</view>
+      <view class="info-row flex-between">
+        <view>
+          <text class="info-label">发布同学：</text>
+          <text class="info-val">{{task.publisherName}}（{{task.publisherStudentId || '校园用户'}}）</text>
+        </view>
+        <text wx:if="{{task.publisherPhone}}" class="copy-link" data-phone="{{task.publisherPhone}}" bindtap="onCopyPhone">
+          复制号码
+        </text>
+      </view>
+
+      <view wx:if="{{task.takerName}}" class="info-row flex-between">
+        <view>
+          <text class="info-label">接单同学：</text>
+          <text class="info-val">{{task.takerName}}</text>
+        </view>
+        <text wx:if="{{task.takerPhone}}" class="copy-link" data-phone="{{task.takerPhone}}" bindtap="onCopyPhone">
+          复制号码
+        </text>
+      </view>
+    </view>
+
+    <!-- 条件渲染操作区 -->
+    <view class="action-bar">
+      <button
+        wx:if="{{task.status === 'open' && !isPublisher}}"
+        class="btn-primary"
+        loading="{{operating}}"
+        bindtap="onTakeTask"
+      >
+        立即接单互助
+      </button>
+
+      <button
+        wx:elif="{{task.status === 'open' && isPublisher}}"
+        class="btn-danger"
+        loading="{{operating}}"
+        bindtap="onCancelTask"
+      >
+        取消该任务
+      </button>
+
+      <button
+        wx:elif="{{task.status === 'taken' && (isPublisher || isTaker)}}"
+        class="btn-primary"
+        loading="{{operating}}"
+        bindtap="onCompleteTask"
+      >
+        确认任务已完成
+      </button>
+
+      <view wx:elif="{{task.status === 'done'}}" class="done-banner">
+        该校园互助任务已顺利完成 ✓
+      </view>
+
+      <view wx:else class="done-banner">
+        该任务正由其他同学承接处理中
+      </view>
+    </view>
+  </block>
+</view>

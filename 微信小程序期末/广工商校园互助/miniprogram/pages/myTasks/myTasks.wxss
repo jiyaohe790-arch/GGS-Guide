@@ -1,0 +1,71 @@
+.mytasks-page {
+  padding-bottom: 48rpx;
+}
+
+.switch-bar {
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 14rpx rgba(27, 79, 156, 0.06);
+}
+
+.switch-item {
+  flex: 1;
+  text-align: center;
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 12rpx;
+  font-size: 27rpx;
+  color: #6B7280;
+}
+
+.switch-item.active {
+  background-color: #1B4F9C;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.ml-12 {
+  margin-left: 12rpx;
+}
+
+.order-reward {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #D97706;
+}
+
+.order-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #111827;
+  margin: 16rpx 0 10rpx;
+}
+
+.order-route {
+  font-size: 25rpx;
+  color: #4B5563;
+  margin-bottom: 14rpx;
+}
+
+.order-meta {
+  font-size: 23rpx;
+  color: #6B7280;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #F1F5F9;
+}
+
+.detail-link {
+  color: #1B4F9C;
+  font-weight: 500;
+}
+
+.empty-text {
+  margin-bottom: 24rpx;
+}
+
+.login-go-btn {
+  width: 320rpx;
+  margin: 0 auto;
+}
