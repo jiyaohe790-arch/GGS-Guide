@@ -1,9 +1,0 @@
-{
-  "name": "taskAction",
-  "version": "1.0.0",
-  "description": "广工商校园互助 - 任务接单、完成与示例数据初始化云函数",
-  "main": "index.js",
-  "dependencies": {
-    "wx-server-sdk": "~2.6.3"
-  }
-}
