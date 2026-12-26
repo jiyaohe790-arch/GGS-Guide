@@ -1,0 +1,54 @@
+<view class="container mytasks-page">
+  <!-- 顶部 Tab 切换 -->
+  <view class="switch-bar flex-row">
+    <view
+      class="switch-item {{activeTab === 'published' ? 'active' : ''}}"
+      data-tab="published"
+      bindtap="onSwitchTab"
+    >
+      我发布的（{{publishedList.length}}）
+    </view>
+    <view
+      class="switch-item {{activeTab === 'taken' ? 'active' : ''}}"
+      data-tab="taken"
+      bindtap="onSwitchTab"
+    >
+      我接单的（{{takenList.length}}）
+    </view>
+  </view>
+
+  <view wx:if="{{!userInfo}}" class="empty-box card">
+    <view class="empty-text">请先登录后查看你的个人互助订单</view>
+    <button class="btn-primary login-go-btn" bindtap="goLogin">去登录 / 注册</button>
+  </view>
+
+  <view wx:elif="{{loading}}" class="empty-box">正在同步云端订单...</view>
+
+  <block wx:elif="{{currentList.length > 0}}">
+    <view
+      wx:for="{{currentList}}"
+      wx:key="_id"
+      class="card order-card"
+      data-id="{{item._id}}"
+      bindtap="onOpenDetail"
+    >
+      <view class="flex-between">
+        <view class="flex-row">
+          <text class="tag tag-blue">{{item.category}}</text>
+          <text class="tag {{item.statusClass}} ml-12">{{item.statusText}}</text>
+        </view>
+        <text class="order-reward">¥{{item.reward}}</text>
+      </view>
+      <view class="order-title">{{item.title}}</view>
+      <view class="order-route">{{item.pickupLocation}} → {{item.deliveryLocation}}</view>
+      <view class="order-meta flex-between">
+        <text>截止：{{item.deadline}}</text>
+        <text class="detail-link">查看详情 ›</text>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty-box card">
+    {{activeTab === 'published' ? '你还没有发布过互助任务' : '你还没有接单记录，去任务大厅看看吧'}}
+  </view>
+</view>

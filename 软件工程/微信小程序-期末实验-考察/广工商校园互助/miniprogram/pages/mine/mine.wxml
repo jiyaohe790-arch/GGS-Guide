@@ -1,0 +1,72 @@
+<view class="mine-page">
+  <!-- 顶部个人信息卡片 -->
+  <view class="profile-header">
+    <view wx:if="{{userInfo}}" class="profile-row flex-row">
+      <image
+        class="profile-avatar"
+        src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}"
+        mode="aspectFill"
+      />
+      <view class="profile-meta">
+        <view class="profile-name">{{userInfo.name}}</view>
+        <view class="profile-info">{{userInfo.college}} · 学号 {{userInfo.studentId}}</view>
+        <view class="profile-phone">手机：{{userInfo.phone}}</view>
+      </view>
+    </view>
+
+    <view wx:else class="profile-row flex-between" bindtap="goLogin">
+      <view class="flex-row">
+        <image class="profile-avatar" src="/images/default-avatar.png" mode="aspectFill" />
+        <view class="profile-meta">
+          <view class="profile-name">点击登录 / 学生注册</view>
+          <view class="profile-info">登录后可发布互助、接单与追踪订单</view>
+        </view>
+      </view>
+      <text class="header-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 我的数据统计 -->
+  <view class="stats-card card flex-row">
+    <navigator url="/pages/myTasks/myTasks?tab=published" class="stat-item flex-col">
+      <text class="stat-num">{{stats.published}}</text>
+      <text class="stat-label">我发布的</text>
+    </navigator>
+    <view class="stat-divider"></view>
+    <navigator url="/pages/myTasks/myTasks?tab=taken" class="stat-item flex-col">
+      <text class="stat-num">{{stats.taken}}</text>
+      <text class="stat-label">我接单的</text>
+    </navigator>
+    <view class="stat-divider"></view>
+    <view class="stat-item flex-col">
+      <text class="stat-num">{{stats.done}}</text>
+      <text class="stat-label">已完成</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-wrap">
+    <view class="card menu-card">
+      <navigator url="/pages/myTasks/myTasks?tab=published" class="menu-item flex-between">
+        <text class="menu-title">📋 我发布的互助任务</text>
+        <text class="menu-arrow">›</text>
+      </navigator>
+      <navigator url="/pages/myTasks/myTasks?tab=taken" class="menu-item flex-between">
+        <text class="menu-title">🤝 我承接的互助订单</text>
+        <text class="menu-arrow">›</text>
+      </navigator>
+      <navigator url="/pages/notice/notice" class="menu-item flex-between">
+        <text class="menu-title">📢 校园公告与互助公约</text>
+        <text class="menu-arrow">›</text>
+      </navigator>
+      <navigator url="/pages/login/login?mode=register" class="menu-item flex-between">
+        <text class="menu-title">🪪 学生账号登录 / 注册切换</text>
+        <text class="menu-arrow">›</text>
+      </navigator>
+    </view>
+
+    <button wx:if="{{userInfo}}" class="btn-danger logout-btn" bindtap="onLogout">
+      退出当前账号
+    </button>
+  </view>
+</view>

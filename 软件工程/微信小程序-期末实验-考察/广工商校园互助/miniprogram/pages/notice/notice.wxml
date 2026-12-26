@@ -1,0 +1,49 @@
+<view class="container notice-page">
+  <!-- 标签筛选 -->
+  <scroll-view class="tag-scroll" scroll-x="true" enable-flex="true">
+    <view class="flex-row">
+      <view
+        wx:for="{{tagTabs}}"
+        wx:key="*this"
+        class="tag-tab {{activeTag === item ? 'active' : ''}}"
+        data-tag="{{item}}"
+        bindtap="onSelectTag"
+      >
+        {{item}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{loading}}" class="empty-box">正在加载校园公告...</view>
+
+  <block wx:elif="{{filteredNotices.length > 0}}">
+    <view
+      wx:for="{{filteredNotices}}"
+      wx:key="_id"
+      class="card notice-card"
+      data-id="{{item._id}}"
+      bindtap="onToggleExpand"
+    >
+      <view class="flex-between">
+        <view class="flex-row">
+          <text wx:if="{{item.isTop}}" class="tag tag-orange mr-10">置顶</text>
+          <text class="tag tag-blue">{{item.tag}}</text>
+        </view>
+        <text class="notice-date">{{item.publishDate}}</text>
+      </view>
+
+      <view class="notice-title">{{item.title}}</view>
+      <view class="notice-summary">{{item.summary}}</view>
+
+      <view wx:if="{{expandedId === item._id}}" class="notice-content">
+        <text>{{item.content}}</text>
+      </view>
+
+      <view class="expand-hint">
+        {{expandedId === item._id ? '收起正文 ▲' : '点击展开全文 ▼'}}
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty-box card">暂无校园公告数据</view>
+</view>

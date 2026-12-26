@@ -1,0 +1,122 @@
+<view class="container publish-page">
+  <!-- 未登录提醒条 -->
+  <view wx:if="{{!userInfo}}" class="login-tip card flex-between" bindtap="goLogin">
+    <view>
+      <view class="tip-title">请先完成学生登录 / 注册</view>
+      <view class="tip-sub">绑定学号与联系方式后即可发布互助任务</view>
+    </view>
+    <text class="tip-action">去登录 →</text>
+  </view>
+
+  <view class="card">
+    <view class="form-item">
+      <view class="form-label">任务标题 <text class="required">*</text></view>
+      <input
+        class="form-input"
+        placeholder="例如：代取三水校区菜鸟驿站中通小件快递"
+        maxlength="40"
+        value="{{title}}"
+        data-field="title"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">互助分类 <text class="required">*</text></view>
+      <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker-box flex-between">
+          <text>{{categories[categoryIndex]}}</text>
+          <text class="picker-arrow">切换分类 ▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">取件 / 办理地点 <text class="required">*</text></view>
+      <input
+        class="form-input"
+        placeholder="例如：三水校区菜鸟驿站 / 第二食堂二楼"
+        value="{{pickupLocation}}"
+        data-field="pickupLocation"
+        bindinput="onInputChange"
+      />
+      <scroll-view class="quick-spots" scroll-x="true" enable-flex="true">
+        <view class="flex-row">
+          <text
+            wx:for="{{quickSpots}}"
+            wx:key="*this"
+            class="spot-chip"
+            data-spot="{{item}}"
+            bindtap="onPickSpot"
+          >{{item}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">送达地点 <text class="required">*</text></view>
+      <input
+        class="form-input"
+        placeholder="例如：北苑5栋楼下 / 实I-A202教室门口"
+        value="{{deliveryLocation}}"
+        data-field="deliveryLocation"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <view class="form-row-two flex-between">
+      <view class="form-item half-item">
+        <view class="form-label">辛苦费（元）<text class="required">*</text></view>
+        <input
+          class="form-input"
+          type="digit"
+          placeholder="如 3"
+          value="{{reward}}"
+          data-field="reward"
+          bindinput="onInputChange"
+        />
+      </view>
+      <view class="form-item half-item">
+        <view class="form-label">期望完成时间 <text class="required">*</text></view>
+        <input
+          class="form-input"
+          placeholder="如 今天18:30前"
+          value="{{deadline}}"
+          data-field="deadline"
+          bindinput="onInputChange"
+        />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">详细说明</view>
+      <textarea
+        class="form-textarea"
+        placeholder="补充包裹大小、餐品口味、打印份数或其他注意事项..."
+        maxlength="200"
+        value="{{description}}"
+        data-field="description"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <!-- 图片上传至云存储 -->
+    <view class="form-item">
+      <view class="form-label">附加图片凭证（选填，将上传至云存储）</view>
+      <view class="upload-area">
+        <view wx:if="{{tempImagePath}}" class="preview-wrap">
+          <image class="preview-img" src="{{tempImagePath}}" mode="aspectFill" bindtap="onPreviewImage" />
+          <view class="remove-img" bindtap="onRemoveImage">×</view>
+        </view>
+        <view wx:else class="upload-box flex-col" bindtap="onChooseImage">
+          <text class="upload-plus">+</text>
+          <text class="upload-hint">点击选择图片</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-primary submit-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmit">
+    {{submitting ? '正在发布...' : '立即发布互助任务'}}
+  </button>
+</view>
